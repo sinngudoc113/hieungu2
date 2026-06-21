@@ -87,6 +87,20 @@ class BudgetService {
     next.insert(0, saved);
     _store.value = next;
   }
+
+  Future<void> deleteBudget(MonthlyBudget budget) async {
+    final api = _api;
+    if (api != null) {
+      await api.deleteBudget(budget.month, budget.category);
+    }
+
+    _store.value = _store.value
+        .where(
+          (item) =>
+              item.month != budget.month || item.category != budget.category,
+        )
+        .toList();
+  }
 }
 
 class _BudgetApi {
@@ -130,6 +144,17 @@ class _BudgetApi {
     return MonthlyBudget.fromJson(
       jsonDecode(response.body) as Map<String, dynamic>,
     );
+  }
+
+  Future<void> deleteBudget(String month, String category) async {
+    final response = await client.delete(
+      Uri.parse('$baseUrl/budgets/$month/$category'),
+      headers: await _headers(),
+    );
+
+    if (response.statusCode != 204) {
+      throw StateError('Failed to delete budget (${response.statusCode}).');
+    }
   }
 
   Future<Map<String, String>> _headers() async {

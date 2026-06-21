@@ -47,5 +47,10 @@ app.*.map.json
 
 # Node.js
 node_modules/
+node_server/.env
 node_server/serviceAccountKey.json
 node_server/data/users/*.js
+
+# Local build artifacts / downloaded Firebase copies
+*.apk
+android/app/google-services (*.json)

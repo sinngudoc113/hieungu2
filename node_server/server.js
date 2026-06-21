@@ -884,6 +884,25 @@ app.put('/budgets/:month/:category', authMiddleware, (req, res) => {
   res.json(mapBudget(budget));
 });
 
+app.delete('/budgets/:month/:category', authMiddleware, (req, res) => {
+  const { month, category } = req.params;
+  const userData = loadUserData(req.user);
+
+  const normalizedMonth = String(month || '').trim();
+  const normalizedCategory = String(category || 'overall').trim().toLowerCase();
+  const ownerId = req.user.uid;
+  const nextBudgets = userData.budgets.filter(
+    (item) =>
+      item.month !== normalizedMonth ||
+      item.category !== normalizedCategory ||
+      item.userId !== ownerId
+  );
+
+  userData.budgets = nextBudgets;
+  saveUserData(req.user, userData);
+  res.status(204).send();
+});
+
 app.post('/transactions', authMiddleware, (req, res) => {
   const { title, amount, type, category, note, userId } = req.body;
   const ownerId = req.user.role === 'admin' && typeof userId === 'string' && userId.trim().length > 0

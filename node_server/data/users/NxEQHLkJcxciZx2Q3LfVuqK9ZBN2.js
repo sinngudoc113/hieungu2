@@ -3,6 +3,54 @@ module.exports = {
   "userEmail": "duyhn.24it@vku.udn.vn",
   "transactions": [
     {
+      "id": "1782060322411-0h07zehs",
+      "title": "aa",
+      "amount": 500000,
+      "type": "expense",
+      "category": "bills",
+      "note": "",
+      "createdAt": "2026-06-21T02:40:00.000Z",
+      "userId": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2",
+      "userEmail": "duyhn.24it@vku.udn.vn",
+      "createdBy": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2"
+    },
+    {
+      "id": "1782059736404-k8f7xn29",
+      "title": "ăn vặt",
+      "amount": 500000,
+      "type": "expense",
+      "category": "food",
+      "note": "",
+      "createdAt": "2026-06-21T02:40:00.000Z",
+      "userId": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2",
+      "userEmail": "duyhn.24it@vku.udn.vn",
+      "createdBy": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2"
+    },
+    {
+      "id": "1782059702105-6aj2zz9w",
+      "title": "Táo Queen New Zealand 90-125",
+      "amount": 38500,
+      "type": "expense",
+      "category": "food",
+      "note": "Hóa đơn bán lẻ • 0.700 KG • Tự động từ AI quét hóa đơn",
+      "createdAt": "2026-06-21T16:35:02.067Z",
+      "userId": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2",
+      "userEmail": "duyhn.24it@vku.udn.vn",
+      "createdBy": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2"
+    },
+    {
+      "id": "1782059702080-a0vy7ji9",
+      "title": "Mì chua cay Hảo Hảo G75g",
+      "amount": 10800,
+      "type": "expense",
+      "category": "food",
+      "note": "Hóa đơn bán lẻ • 3.600 x 3 • Tự động từ AI quét hóa đơn",
+      "createdAt": "2026-06-21T16:35:02.067Z",
+      "userId": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2",
+      "userEmail": "duyhn.24it@vku.udn.vn",
+      "createdBy": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2"
+    },
+    {
       "id": "1781945328923-vrt73pa8",
       "title": "Táo Queen New Zealand 90-125",
       "amount": 38500,
@@ -221,19 +269,26 @@ module.exports = {
   ],
   "budgets": [
     {
-      "id": "2026-06-overall-NxEQHLkJcxciZx2Q3LfVuqK9ZBN2",
-      "month": "2026-06",
-      "category": "overall",
-      "limit": 300000,
-      "userId": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2"
-    },
-    {
       "id": "2026-06-bills-NxEQHLkJcxciZx2Q3LfVuqK9ZBN2",
       "month": "2026-06",
       "category": "bills",
       "limit": 300000,
       "userId": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2"
+    },
+    {
+      "id": "2026-06-food-NxEQHLkJcxciZx2Q3LfVuqK9ZBN2",
+      "month": "2026-06",
+      "category": "food",
+      "limit": 500000,
+      "userId": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2"
+    },
+    {
+      "id": "2026-06-overall-NxEQHLkJcxciZx2Q3LfVuqK9ZBN2",
+      "month": "2026-06",
+      "category": "overall",
+      "limit": 500000000,
+      "userId": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2"
     }
   ],
-  "updatedAt": "2026-06-20T09:54:46.851Z"
+  "updatedAt": "2026-06-21T16:49:59.544Z"
 };

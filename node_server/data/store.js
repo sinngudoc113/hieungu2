@@ -84,6 +84,15 @@ module.exports = {
       "displayName": "HUỲNH NGỌC DUY",
       "provider": "google",
       "createdAt": "2026-06-19T14:10:53.425Z"
+    },
+    {
+      "uid": "local-1782052465387-hy2cm8wl",
+      "email": "35@gmail.com",
+      "role": "user",
+      "displayName": "duy",
+      "provider": "local",
+      "passwordHash": "$2a$10$NpBNOs7JLkIE.LV93q4.MuddS/VSJXJBxPuqFr0mfen.Ob5eGxP02",
+      "createdAt": "2026-06-21T14:34:25.387Z"
     }
   ],
   "transactions": [],

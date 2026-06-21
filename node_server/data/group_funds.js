@@ -1,6 +1,32 @@
 module.exports = {
   "funds": [
     {
+      "id": "fund-1782052545961-o525rp7z",
+      "name": "duy",
+      "goalAmount": 388888,
+      "ownerId": "local-1782052465387-hy2cm8wl",
+      "ownerEmail": "35@gmail.com",
+      "members": [
+        {
+          "uid": "local-1782052465387-hy2cm8wl",
+          "email": "35@gmail.com",
+          "displayName": "duy",
+          "role": "leader",
+          "joinedAt": "2026-06-21T14:35:45.961Z"
+        },
+        {
+          "uid": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2",
+          "email": "duyhn.24it@vku.udn.vn",
+          "displayName": "HUỲNH NGỌC DUY",
+          "role": "member",
+          "joinedAt": "2026-06-21T14:39:26.891Z"
+        }
+      ],
+      "transactions": [],
+      "createdAt": "2026-06-21T14:35:45.961Z",
+      "updatedAt": "2026-06-21T14:39:26.891Z"
+    },
+    {
       "id": "fund-1781971988785-a889ea1o",
       "name": "Sài gòn",
       "ownerId": "NxEQHLkJcxciZx2Q3LfVuqK9ZBN2",
@@ -158,7 +184,8 @@ module.exports = {
         }
       ],
       "createdAt": "2026-06-20T08:47:48.568Z",
-      "updatedAt": "2026-06-20T15:56:37.720Z"
+      "updatedAt": "2026-06-21T16:38:59.062Z",
+      "goalAmount": 5000000
     }
   ]
 };

@@ -130,6 +130,13 @@ class AppLocalizations {
       'saveBudget': 'Save budget',
       'budgetSaved': 'Budget saved.',
       'budgetSaveFailed': 'Failed to save budget: {error}',
+      'deleteBudget': 'Delete budget',
+      'budgetDeleted': 'Budget deleted.',
+      'budgetDeleteFailed': 'Failed to delete budget: {error}',
+      'budgetExceededTitle': 'Budget exceeded',
+      'budgetExceededMessage':
+          '{category} is over budget: {spent} spent out of {limit}.',
+      'gotIt': 'Got it',
       'groupFundTitle': 'Group fund',
       'groupFundSubtitle': 'Create a shared fund and track money together.',
       'groupFundGoogleOnlyTitle': 'Google account required',
@@ -270,6 +277,13 @@ class AppLocalizations {
       'saveBudget': 'Lưu ngân sách',
       'budgetSaved': 'Đã lưu ngân sách.',
       'budgetSaveFailed': 'Lưu ngân sách thất bại: {error}',
+      'deleteBudget': 'Xóa hạn mức',
+      'budgetDeleted': 'Đã xóa hạn mức.',
+      'budgetDeleteFailed': 'Xóa hạn mức thất bại: {error}',
+      'budgetExceededTitle': 'Đã vượt hạn mức',
+      'budgetExceededMessage':
+          '{category} đã vượt hạn mức: đã chi {spent} trên {limit}.',
+      'gotIt': 'Đã hiểu',
       'currentBudgetProgress': 'Tiến độ hiện tại',
       'noBudgetYet': 'Chưa đặt ngân sách cho tháng này.',
       'dailyReminder': 'Nhắc ghi chép hằng ngày',
@@ -503,6 +517,10 @@ class AppLocalizations {
   String get budgetLimitLabel => _text('budgetLimitLabel');
   String get saveBudget => _text('saveBudget');
   String get budgetSaved => _text('budgetSaved');
+  String get deleteBudget => _text('deleteBudget');
+  String get budgetDeleted => _text('budgetDeleted');
+  String get budgetExceededTitle => _text('budgetExceededTitle');
+  String get gotIt => _text('gotIt');
   String get groupFundTitle => _text('groupFundTitle');
   String get groupFundSubtitle => _text('groupFundSubtitle');
   String get groupFundGoogleOnlyTitle => _text('groupFundGoogleOnlyTitle');
@@ -579,6 +597,19 @@ class AppLocalizations {
 
   String budgetSaveFailed(String error) =>
       _format('budgetSaveFailed', {'error': error});
+
+  String budgetDeleteFailed(String error) =>
+      _format('budgetDeleteFailed', {'error': error});
+
+  String budgetExceededMessage({
+    required String category,
+    required String spent,
+    required String limit,
+  }) => _format('budgetExceededMessage', {
+    'category': category,
+    'spent': spent,
+    'limit': limit,
+  });
 
   String historyCount(int count) =>
       _format('historyCount', {'count': '$count'});

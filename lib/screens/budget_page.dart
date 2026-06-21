@@ -31,6 +31,7 @@ class _BudgetPageState extends State<BudgetPage> {
   String _selectedCategory = 'overall';
   bool _isSaving = false;
   bool _reminderEnabled = false;
+  String? _deletingBudgetId;
 
   static const _reminderKey = 'daily_reminder_enabled';
 
@@ -115,6 +116,31 @@ class _BudgetPageState extends State<BudgetPage> {
     } finally {
       if (mounted) {
         setState(() => _isSaving = false);
+      }
+    }
+  }
+
+  Future<void> _deleteBudget(MonthlyBudget budget) async {
+    final l10n = AppLocalizations.of(context);
+    setState(() => _deletingBudgetId = budget.id);
+    try {
+      await _budgetService.deleteBudget(budget);
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.budgetDeleted)));
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.budgetDeleteFailed('$error'))),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _deletingBudgetId = null);
       }
     }
   }
@@ -246,6 +272,9 @@ class _BudgetPageState extends State<BudgetPage> {
                                 ),
                                 spent: spent,
                                 limit: budget.limit,
+                                deleteLabel: l10n.deleteBudget,
+                                isDeleting: _deletingBudgetId == budget.id,
+                                onDelete: () => _deleteBudget(budget),
                               ),
                             );
                           }),
@@ -295,11 +324,17 @@ class _BudgetProgressCard extends StatelessWidget {
     required this.title,
     required this.spent,
     required this.limit,
+    required this.deleteLabel,
+    required this.isDeleting,
+    required this.onDelete,
   });
 
   final String title;
   final double spent;
   final double limit;
+  final String deleteLabel;
+  final bool isDeleting;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -320,6 +355,19 @@ class _BudgetProgressCard extends StatelessWidget {
           Row(
             children: [
               Expanded(child: Text(title, style: textTheme.titleMedium)),
+              IconButton(
+                tooltip: deleteLabel,
+                onPressed: isDeleting ? null : onDelete,
+                icon: isDeleting
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.delete_outline),
+                color: const Color(0xFFB8335B),
+              ),
+              const SizedBox(width: 4),
               Text(
                 '${(progress * 100).round()}%',
                 style: textTheme.titleSmall?.copyWith(color: color),
